@@ -1,0 +1,45 @@
+# ---- SEO Toolkit configuration ----
+site:
+  url: "https://www.example.com"          # your homepage (crawl starts here)
+  gsc_property: "sc-domain:example.com"   # exactly as shown in Search Console
+                                          # (domain property: "sc-domain:example.com",
+                                          #  URL-prefix property: "https://www.example.com/")
+
+gsc:
+  credentials_file: "service-account.json" # ignored if GSC_CREDENTIALS_JSON env var is set
+
+rank_tracking:
+  period_days: 7          # compare last 7 days vs the 7 days before
+  min_impressions: 10     # ignore queries with fewer impressions (noise)
+  tracked_keywords:       # your priority keywords, always shown in the report
+    - "example keyword one"
+    - "example keyword two"
+
+keywords:
+  period_days: 28
+  seeds:                  # topics to expand into new keyword ideas (Google autocomplete)
+    - "example topic"
+  language: "en"
+  country: "in"
+  use_alphabet_expansion: true   # "topic a", "topic b"... more ideas, slower
+  request_delay_seconds: 0.4
+  striking_distance:      # page-2 keywords that a small push could move to page 1
+    min_position: 4
+    max_position: 20
+    min_impressions: 50
+  low_ctr_min_impressions: 200
+
+audit:
+  max_pages: 500
+  delay_seconds: 0.5      # politeness delay between requests
+  timeout_seconds: 15
+  slow_page_seconds: 2.0
+  check_external_links: false
+  max_external_links: 300
+  user_agent: "SEOToolkitBot/1.0 (+internal site audit)"
+
+notifications:
+  slack_webhook_env: "SLACK_WEBHOOK_URL"  # name of env var holding the webhook URL
+
+output_dir: "reports"
+data_dir: "data"

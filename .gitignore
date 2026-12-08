@@ -1,0 +1,4 @@
+service-account.json
+*.json
+reports/
+__pycache__/
